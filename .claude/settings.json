@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/Henrique Paix�o/Estudo/2026_1/**)",
+      "Bash(Get-ChildItem -Path \"c:\\\\Users\\\\Henrique Paixão\\\\Estudo\\\\2026_1\\\\SD\" -Recurse -Force)",
+      "Bash(Select-Object FullName, PSIsContainer)",
+      "Bash(Sort-Object FullName)",
+      "Bash(Format-Table -AutoSize)",
+      "Read(//c/Users/Henrique Paixão/.claude/projects/c--Users-Henrique-Paix-o-Estudo-2026-1-SD/memory/**)"
+    ],
+    "additionalDirectories": [
+      "c:\\Users\\Henrique Paixão\\.claude\\projects\\c--Users-Henrique-Paix-o-Estudo-2026-1-SD\\memory"
+    ]
+  }
+}

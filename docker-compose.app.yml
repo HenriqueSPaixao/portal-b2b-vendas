@@ -1,0 +1,250 @@
+services:
+
+  # ── Serviços implementados ───────────────────────────────────────────────────
+
+  interest-service:
+    build: ./interest-service
+    container_name: interest-service
+    ports:
+      - "8001:8000"
+    volumes:
+      - ./interest-service:/app
+    depends_on:
+      kafka-setup:
+        condition: service_completed_successfully
+      db-interesse:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db-interesse:5432/db_interesse
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      PYTHONUNBUFFERED: "1"
+    restart: on-failure
+    networks:
+      - b2b-net
+
+  mercado-service:
+    build: ./mercado-service
+    container_name: mercado-service
+    ports:
+      - "8002:8000"
+    volumes:
+      - ./mercado-service:/app
+    depends_on:
+      kafka-setup:
+        condition: service_completed_successfully
+      db-mercado:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db-mercado:5432/db_mercado
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      PYTHONUNBUFFERED: "1"
+    restart: on-failure
+    networks:
+      - b2b-net
+
+  leilao-service:
+    build: ./leilao-service
+    container_name: leilao-service
+    ports:
+      - "8003:8000"
+    volumes:
+      - ./leilao-service:/app
+    depends_on:
+      kafka-setup:
+        condition: service_completed_successfully
+      db-leilao:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db-leilao:5432/db_leilao
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      DURACAO_LEILAO_SEGUNDOS: "60"
+      PYTHONUNBUFFERED: "1"
+    restart: on-failure
+    networks:
+      - b2b-net
+
+  negociacao-service:
+    build: ./negociacao-service
+    container_name: negociacao-service
+    ports:
+      - "8004:8000"
+    volumes:
+      - ./negociacao-service:/app
+    depends_on:
+      kafka-setup:
+        condition: service_completed_successfully
+      db-negociacao:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db-negociacao:5432/db_negociacao
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      PYTHONUNBUFFERED: "1"
+    restart: on-failure
+    networks:
+      - b2b-net
+
+  finalizacao-service:
+    build: ./finalizacao-service
+    container_name: finalizacao-service
+    ports:
+      - "8005:8000"
+    volumes:
+      - ./finalizacao-service:/app
+    depends_on:
+      kafka-setup:
+        condition: service_completed_successfully
+      db-finalizacao:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db-finalizacao:5432/db_finalizacao
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      PYTHONUNBUFFERED: "1"
+    restart: on-failure
+    networks:
+      - b2b-net
+
+  # ── Placeholders (estrutura mínima — prontos para evolução) ─────────────────
+
+  usuario-service:
+    build: ./usuario-service
+    container_name: usuario-service
+    ports:
+      - "8006:8000"
+    volumes:
+      - ./usuario-service:/app
+    depends_on:
+      kafka-setup:
+        condition: service_completed_successfully
+      db-usuarios:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db-usuarios:5432/db_usuarios
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      PYTHONUNBUFFERED: "1"
+    restart: on-failure
+    networks:
+      - b2b-net
+
+  produto-service:
+    build: ./produto-service
+    container_name: produto-service
+    ports:
+      - "8007:8000"
+    volumes:
+      - ./produto-service:/app
+    depends_on:
+      kafka-setup:
+        condition: service_completed_successfully
+      db-produtos:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db-produtos:5432/db_produtos
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      PYTHONUNBUFFERED: "1"
+    restart: on-failure
+    networks:
+      - b2b-net
+
+  fornecimento-service:
+    build: ./fornecimento-service
+    container_name: fornecimento-service
+    ports:
+      - "8008:8000"
+    volumes:
+      - ./fornecimento-service:/app
+    depends_on:
+      kafka-setup:
+        condition: service_completed_successfully
+      db-fornecimentos:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db-fornecimentos:5432/db_fornecimentos
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      PYTHONUNBUFFERED: "1"
+    restart: on-failure
+    networks:
+      - b2b-net
+
+  demanda-service:
+    build: ./demanda-service
+    container_name: demanda-service
+    ports:
+      - "8009:8000"
+    volumes:
+      - ./demanda-service:/app
+    depends_on:
+      kafka-setup:
+        condition: service_completed_successfully
+      db-demanda:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db-demanda:5432/db_demanda
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      PYTHONUNBUFFERED: "1"
+    restart: on-failure
+    networks:
+      - b2b-net
+
+  pedido-service:
+    build: ./pedido-service
+    container_name: pedido-service
+    ports:
+      - "8010:8000"
+    volumes:
+      - ./pedido-service:/app
+    depends_on:
+      kafka-setup:
+        condition: service_completed_successfully
+      db-pedidos:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db-pedidos:5432/db_pedidos
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      PYTHONUNBUFFERED: "1"
+    restart: on-failure
+    networks:
+      - b2b-net
+
+  logistica-service:
+    build: ./logistica-service
+    container_name: logistica-service
+    ports:
+      - "8011:8000"
+    volumes:
+      - ./logistica-service:/app
+    depends_on:
+      kafka-setup:
+        condition: service_completed_successfully
+      db-logistica:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db-logistica:5432/db_logistica
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      PYTHONUNBUFFERED: "1"
+    restart: on-failure
+    networks:
+      - b2b-net
+
+  transportadora-service:
+    build: ./transportadora-service
+    container_name: transportadora-service
+    ports:
+      - "8012:8000"
+    volumes:
+      - ./transportadora-service:/app
+    depends_on:
+      kafka-setup:
+        condition: service_completed_successfully
+      db-transportadoras:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db-transportadoras:5432/db_transportadoras
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      PYTHONUNBUFFERED: "1"
+    restart: on-failure
+    networks:
+      - b2b-net
+
+networks:
+  b2b-net:
+    external: true
